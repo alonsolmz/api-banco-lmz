@@ -1,17 +1,21 @@
 package com.almerco.api_banco_lmz.service.impl;
 
 import com.almerco.api_banco_lmz.dto.request.TransactionRequest;
+import com.almerco.api_banco_lmz.dto.response.FinancialReportResponse;
 import com.almerco.api_banco_lmz.dto.response.TransactionResponse;
 import com.almerco.api_banco_lmz.model.Account;
 import com.almerco.api_banco_lmz.model.Transaction;
+import com.almerco.api_banco_lmz.model.User;
 import com.almerco.api_banco_lmz.model.enums.TransactionType;
 import com.almerco.api_banco_lmz.repository.AccountRepository;
 import com.almerco.api_banco_lmz.repository.TransactionRepository;
+import com.almerco.api_banco_lmz.repository.UserRepository;
 import com.almerco.api_banco_lmz.service.TransactionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -22,6 +26,7 @@ public class TransactionServiceImpl implements TransactionService {
 
     private final TransactionRepository transactionRepository;
     private final AccountRepository accountRepository;
+    private final UserRepository userRepository; // <-- Inyección que faltaba
 
     @Override
     @Transactional
@@ -129,6 +134,31 @@ public class TransactionServiceImpl implements TransactionService {
                 .stream()
                 .map(this::mapToResponse)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public FinancialReportResponse obtenerReporteFinanciero(Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado con ID: " + userId));
+
+        BigDecimal saldoTotal = accountRepository.sumSaldoTotalByUserId(userId);
+        Long totalCuentas = accountRepository.countByUserId(userId);
+
+        BigDecimal totalDepositos = transactionRepository.sumDepositosByUserId(userId);
+        BigDecimal totalRetiros = transactionRepository.sumRetirosByUserId(userId);
+        BigDecimal totalTransferencias = transactionRepository.sumTransferenciasEnviadasByUserId(userId);
+
+        return FinancialReportResponse.builder()
+                .userId(user.getId())
+                .nombreUsuario(user.getName())
+                .emailUsuario(user.getEmail())
+                .cantidadCuentas(totalCuentas)
+                .saldoTotalCuentas(saldoTotal)
+                .totalDepositos(totalDepositos)
+                .totalRetiros(totalRetiros)
+                .totalTransferenciasEnviadas(totalTransferencias)
+                .build();
     }
 
     private TransactionResponse mapToResponse(Transaction t) {

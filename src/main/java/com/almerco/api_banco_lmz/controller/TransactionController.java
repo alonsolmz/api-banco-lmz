@@ -1,6 +1,7 @@
 package com.almerco.api_banco_lmz.controller;
 
 import com.almerco.api_banco_lmz.dto.request.TransactionRequest;
+import com.almerco.api_banco_lmz.dto.response.FinancialReportResponse;
 import com.almerco.api_banco_lmz.dto.response.TransactionResponse;
 import com.almerco.api_banco_lmz.service.TransactionService;
 import jakarta.validation.Valid;
@@ -28,5 +29,11 @@ public class TransactionController {
     public ResponseEntity<List<TransactionResponse>> obtenerHistorial(@PathVariable Long cuentaId) {
         List<TransactionResponse> historial = transactionService.obtenerHistorialPorCuenta(cuentaId);
         return ResponseEntity.ok(historial);
+    }
+
+    @GetMapping("/reporte/{userId}")
+    public ResponseEntity<FinancialReportResponse> obtenerReporteFinanciero(@PathVariable Long userId) {
+        FinancialReportResponse reporte = transactionService.obtenerReporteFinanciero(userId);
+        return ResponseEntity.ok(reporte);
     }
 }
