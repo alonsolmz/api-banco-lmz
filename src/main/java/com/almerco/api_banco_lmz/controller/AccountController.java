@@ -1,7 +1,7 @@
 package com.almerco.api_banco_lmz.controller;
 
-import com.almerco.api_banco_lmz.dto.AccountResponseDTO;
-import com.almerco.api_banco_lmz.dto.CreateAccountDTO;
+import com.almerco.api_banco_lmz.dto.request.AccountRequest;
+import com.almerco.api_banco_lmz.dto.response.AccountResponse;
 import com.almerco.api_banco_lmz.service.AccountService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -19,20 +19,20 @@ public class AccountController {
     private final AccountService accountService;
 
     @PostMapping
-    public ResponseEntity<AccountResponseDTO> crearCuenta(@Valid @RequestBody CreateAccountDTO dto) {
-        AccountResponseDTO nuevaCuenta = accountService.crearCuenta(dto);
+    public ResponseEntity<AccountResponse> crearCuenta(@Valid @RequestBody AccountRequest request) {
+        AccountResponse nuevaCuenta = accountService.crearCuenta(request);
         return new ResponseEntity<>(nuevaCuenta, HttpStatus.CREATED);
     }
 
     @GetMapping("/user/{usuarioId}")
-    public ResponseEntity<List<AccountResponseDTO>> obtenerCuentasPorUsuario(@PathVariable Long usuarioId) {
-        List<AccountResponseDTO> cuentas = accountService.obtenerCuentasPorUsuario(usuarioId);
+    public ResponseEntity<List<AccountResponse>> obtenerCuentasPorUsuario(@PathVariable Long usuarioId) {
+        List<AccountResponse> cuentas = accountService.obtenerCuentasPorUsuario(usuarioId);
         return ResponseEntity.ok(cuentas);
     }
 
     @GetMapping("/{numeroCuenta}")
-    public ResponseEntity<AccountResponseDTO> obtenerPorNumeroCuenta(@PathVariable String numeroCuenta) {
-        AccountResponseDTO cuenta = accountService.obtenerPorNumeroCuenta(numeroCuenta);
+    public ResponseEntity<AccountResponse> obtenerPorNumeroCuenta(@PathVariable String numeroCuenta) {
+        AccountResponse cuenta = accountService.obtenerPorNumeroCuenta(numeroCuenta);
         return ResponseEntity.ok(cuenta);
     }
 }

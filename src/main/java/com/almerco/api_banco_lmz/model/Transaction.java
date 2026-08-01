@@ -1,7 +1,6 @@
 package com.almerco.api_banco_lmz.model;
 
 import com.almerco.api_banco_lmz.model.enums.TransactionType;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -23,6 +22,7 @@ public class Transaction {
 
     private BigDecimal monto;
 
+    @Enumerated(EnumType.STRING)
     private TransactionType tipo;
 
     private LocalDateTime fechaHora;
