@@ -1,6 +1,7 @@
 package com.almerco.api_banco_lmz.model;
 
 import com.almerco.api_banco_lmz.model.enums.TransactionType;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -28,10 +29,10 @@ public class Transaction {
 
     @ManyToOne(optional = true)
     @JoinColumn(name = "cuenta_origen", nullable = true)
-    private Account cuentaorigen;
+    private Account cuentaOrigen;
 
     @ManyToOne(optional = true)
     @JoinColumn(name = "cuenta_destino", nullable = true)
-    private Account cuentadestino;
+    private Account cuentaDestino;
 
 }

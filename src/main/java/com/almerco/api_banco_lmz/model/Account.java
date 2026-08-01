@@ -23,6 +23,7 @@ public class Account {
 
     private BigDecimal saldo;
 
+    @Enumerated(EnumType.STRING)
     private AccountType tipoCuenta;
 
     @ManyToOne

@@ -10,5 +10,5 @@ import java.util.Optional;
 @Repository
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
-    List<Transaction> findByCuentaOrigenIdorCuentaDestinoId(Long cuentaOrigenId, Long cuentaDestino);
+    List<Transaction> findByCuentaOrigen_IdOrCuentaDestino_Id(Long origenId, Long destinoId);
 }

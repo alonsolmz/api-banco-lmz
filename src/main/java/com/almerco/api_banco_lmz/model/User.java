@@ -23,14 +23,15 @@ public class User {
 
     private String name;
 
-    private String numero;
+    private String number;
 
     @Column(unique = true)
     private String email;
 
     private String password;
 
-    private Role rol;
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL)
     @JsonIgnore
